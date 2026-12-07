@@ -68,8 +68,14 @@ public class CacheServiceImpl implements CacheService {
         if (userId == null) {
             return null;
         }
-        User user = userCache.get(userId);
-        return user != null ? user.getNickname() : null;
+        return getUserById(userId)
+                .map(user -> {
+                    if (user.getNickname() != null && !user.getNickname().trim().isEmpty()) {
+                        return user.getNickname().trim();
+                    }
+                    return user.getUsername();
+                })
+                .orElse(null);
     }
 
     @Override

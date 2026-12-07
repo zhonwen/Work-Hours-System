@@ -19,10 +19,10 @@ public class UserInfoResp {
     @Schema(description = "用户ID")
     private Long id;
     
-    @Schema(description = "用户名")
+    @Schema(description = "账号名")
     private String username;
-    
-    @Schema(description = "昵称")
+
+    @Schema(description = "显示名")
     private String nickname;
     
     @Schema(description = "邮箱")
@@ -43,13 +43,13 @@ public class UserInfoResp {
     @Schema(description = "创建人ID")
     private Long createUserId;
 
-    @Schema(description = "创建人姓名")
+    @Schema(description = "创建人显示名")
     private String createUserName;
 
     @Schema(description = "更新人ID")
     private Long updateUserId;
 
-    @Schema(description = "更新人姓名")
+    @Schema(description = "更新人显示名")
     private String updateUserName;
 
     @Schema(description = "创建时间", type = "string", example = "2024-01-01 10:30:00")

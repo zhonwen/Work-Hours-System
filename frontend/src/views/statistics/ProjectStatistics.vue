@@ -126,8 +126,8 @@
       </template>
 
       <el-table :data="userDistribution" stripe border>
-        <el-table-column type="index" label="排名" width="64" fixed="left" />
-        <el-table-column prop="userName" label="用户名称" min-width="140" fixed="left" show-overflow-tooltip />
+        <el-table-column type="index" label="排名" width="72" min-width="72" class-name="col-index" label-class-name="col-index" fixed="left" />
+        <el-table-column prop="userName" label="显示名" min-width="140" fixed="left" show-overflow-tooltip />
         <el-table-column label="工时" min-width="200">
           <template #default="{ row }">
             <el-progress

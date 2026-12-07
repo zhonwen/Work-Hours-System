@@ -51,11 +51,25 @@
         class="profile-form"
         @submit.prevent
       >
-        <el-form-item label="昵称" prop="nickname">
-          <el-input v-model="form.nickname" maxlength="50" placeholder="请输入昵称" />
+        <el-form-item label="账号名">
+          <el-input :model-value="accountName" disabled />
         </el-form-item>
-        <el-form-item label="部门" prop="departmentDisplay">
-          <el-input v-model="form.departmentDisplay" maxlength="50" placeholder="展示用部门（选填）" />
+        <el-form-item label="显示名" prop="nickname">
+          <el-input v-model="form.nickname" maxlength="50" placeholder="请输入显示名" />
+        </el-form-item>
+        <el-form-item label="部门" prop="departmentId">
+          <el-tree-select
+            v-model="form.departmentId"
+            :data="departmentTree"
+            :props="treeProps"
+            value-key="id"
+            :render-after-expand="false"
+            check-strictly
+            default-expand-all
+            clearable
+            placeholder="请选择部门（选填）"
+            style="width: 100%"
+          />
         </el-form-item>
         <el-form-item label="手机" prop="phone">
           <el-input v-model="form.phone" maxlength="11" placeholder="选填" />
@@ -82,29 +96,71 @@ import {
 } from '@/config/avatar'
 import defaultCover from '@/assets/cover/default-cover.svg'
 import { getUserProfile, updateUserProfile, uploadUserAvatar } from '@/api/user'
+import { getAllDepartments, type DepartmentInfo } from '@/api/department'
 import { useAuthStore } from '@/stores/auth'
 
 const authStore = useAuthStore()
 const formRef = ref<FormInstance>()
 const loading = ref(false)
 const saving = ref(false)
+const departmentTree = ref<DepartmentInfo[]>([])
+
+const treeProps = {
+  children: 'children',
+  label: 'name'
+}
 
 const form = reactive({
+  username: '',
   nickname: '',
-  departmentDisplay: '',
+  departmentId: undefined as number | undefined,
   phone: '',
   email: '',
   avatarUrl: DEFAULT_AVATAR_KEY as string
 })
 
+const accountName = computed(
+  () => form.username || authStore.username || ''
+)
 const previewAvatarSrc = computed(() => resolveAvatarSrc(form.avatarUrl))
+
+const buildDepartmentTree = (departments: DepartmentInfo[]): DepartmentInfo[] => {
+  const map = new Map<number, DepartmentInfo>()
+  const tree: DepartmentInfo[] = []
+  departments.forEach((dept) => {
+    map.set(dept.id, { ...dept, children: [] })
+  })
+  departments.forEach((dept) => {
+    const node = map.get(dept.id)!
+    if (dept.parentId === 0) {
+      tree.push(node)
+    } else {
+      const parent = map.get(dept.parentId)
+      if (parent) {
+        if (!parent.children) parent.children = []
+        parent.children.push(node)
+      } else {
+        tree.push(node)
+      }
+    }
+  })
+  return tree
+}
+
+const loadDepartments = async () => {
+  try {
+    const res = await getAllDepartments()
+    departmentTree.value = buildDepartmentTree(res.list || [])
+  } catch (e) {
+    console.error(e)
+  }
+}
 
 const rules: FormRules = {
   nickname: [
-    { required: true, message: '请输入昵称', trigger: 'blur' },
-    { max: 50, message: '昵称不能超过50个字符', trigger: 'blur' }
+    { required: true, message: '请输入显示名', trigger: 'blur' },
+    { max: 50, message: '显示名不能超过50个字符', trigger: 'blur' }
   ],
-  departmentDisplay: [{ max: 50, message: '部门不能超过50个字符', trigger: 'blur' }],
   phone: [
     {
       validator: (_rule, value, callback) => {
@@ -143,11 +199,15 @@ const loadProfile = async () => {
   loading.value = true
   try {
     const profile = await getUserProfile()
+    form.username = profile.username || authStore.username || ''
     form.nickname = profile.nickname || ''
-    form.departmentDisplay = profile.departmentDisplay || ''
+    form.departmentId = profile.departmentId ?? undefined
     form.phone = profile.phone || ''
     form.email = profile.email || ''
     form.avatarUrl = profile.avatarUrl || DEFAULT_AVATAR_KEY
+    if (form.nickname) {
+      authStore.setNickname(form.nickname)
+    }
     authStore.setAvatarUrl(form.avatarUrl)
   } catch (e) {
     console.error(e)
@@ -200,7 +260,7 @@ const handleSave = async () => {
     try {
       const payload = {
         nickname: form.nickname.trim(),
-        departmentDisplay: form.departmentDisplay?.trim() || undefined,
+        departmentId: form.departmentId ?? null,
         phone: form.phone?.trim() || undefined,
         email: form.email?.trim() || undefined,
         avatarUrl: form.avatarUrl?.startsWith('preset:') ? form.avatarUrl : undefined
@@ -208,9 +268,7 @@ const handleSave = async () => {
       const profile = await updateUserProfile(payload)
       form.avatarUrl = profile.avatarUrl || form.avatarUrl
       authStore.setAvatarUrl(form.avatarUrl)
-      if (profile.nickname) {
-        // 昵称变化不影响登录用户名展示
-      }
+      authStore.setNickname(profile.nickname || form.nickname)
       ElMessage.success('保存成功')
     } catch (e) {
       console.error(e)
@@ -220,8 +278,9 @@ const handleSave = async () => {
   })
 }
 
-onMounted(() => {
-  loadProfile()
+onMounted(async () => {
+  await loadDepartments()
+  await loadProfile()
 })
 </script>
 
@@ -334,6 +393,7 @@ onMounted(() => {
 
 .profile-form :deep(.el-form-item__label),
 .profile-form :deep(.el-input__inner),
+.profile-form :deep(.el-select__wrapper),
 .profile-form :deep(.el-button) {
   font-size: 13px;
 }

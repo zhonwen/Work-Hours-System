@@ -13,6 +13,10 @@
       label-position="top"
       @submit.prevent
     >
+      <el-form-item label="账号名">
+        <el-input :model-value="accountName" disabled size="large" />
+      </el-form-item>
+
       <el-form-item label="旧密码" prop="oldPassword">
         <el-input
           v-model="form.oldPassword"
@@ -85,7 +89,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { getCaptcha, changePassword } from '@/api/auth'
@@ -98,6 +102,7 @@ const router = useRouter()
 const authStore = useAuthStore()
 const themeStore = useThemeStore()
 const projectStore = useProjectStore()
+const accountName = computed(() => authStore.username || '')
 
 const formRef = ref<FormInstance>()
 const loading = ref(false)

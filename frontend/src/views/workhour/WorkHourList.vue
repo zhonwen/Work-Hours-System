@@ -96,8 +96,11 @@
           <el-table-column
             type="index"
             label="序号"
-            width="64"
+            width="72"
+            min-width="72"
             fixed="left"
+            class-name="col-index"
+            label-class-name="col-index"
             :index="indexMethod"
           />
           <el-table-column
@@ -111,12 +114,12 @@
               {{ row.userName || '-' }}
             </template>
           </el-table-column>
-          <el-table-column label="工作日期" width="120">
+          <el-table-column label="工作日期" width="128" min-width="128" class-name="col-date" label-class-name="col-date">
             <template #default="{ row }">
-              {{ row.workDate }}
+              <span class="cell-nowrap">{{ row.workDate }}</span>
             </template>
           </el-table-column>
-          <el-table-column label="类型" width="90">
+          <el-table-column label="类型" width="96" min-width="96">
             <template #default="{ row }">
               <span
                 class="status-tag"
@@ -131,7 +134,7 @@
               {{ row.recordType === 'LEAVE' ? (row.leaveTypeName || '-') : (row.projectName || '-') }}
             </template>
           </el-table-column>
-          <el-table-column label="任务" width="160">
+          <el-table-column label="任务" min-width="140" show-overflow-tooltip>
             <template #default="{ row }">
               {{ row.recordType === 'LEAVE' ? '-' : (row.taskName || '-') }}
             </template>
@@ -142,14 +145,18 @@
             </template>
           </el-table-column>
           <el-table-column prop="content" label="说明" min-width="200" show-overflow-tooltip />
-          <el-table-column label="状态" width="100">
+          <el-table-column label="状态" width="100" min-width="100">
             <template #default="{ row }">
               <span class="status-tag" :class="getWorkHourStatusTagClass(row.status)">
                 {{ getStatusText(row.status) }}
               </span>
             </template>
           </el-table-column>
-          <el-table-column prop="createTime" label="创建时间" width="180" />
+          <el-table-column prop="createTime" label="创建时间" width="176" min-width="176" class-name="col-datetime" label-class-name="col-datetime">
+            <template #default="{ row }">
+              <span class="cell-nowrap cell-muted">{{ row.createTime }}</span>
+            </template>
+          </el-table-column>
           <el-table-column label="操作" width="150" fixed="right">
             <template #default="{ row }">
               <el-button link type="primary" :icon="Edit" @click="handleEdit(row)">编辑</el-button>

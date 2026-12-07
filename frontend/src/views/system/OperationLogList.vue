@@ -14,7 +14,7 @@
     <el-card class="search-card">
       <el-form :inline="true" :model="searchForm" class="search-form">
         <el-form-item label="操作人">
-          <el-input v-model="searchForm.username" placeholder="请输入操作人用户名" clearable style="width: 200px" />
+          <el-input v-model="searchForm.username" placeholder="请输入操作人账号名" clearable style="width: 200px" />
         </el-form-item>
         <el-form-item label="操作模块">
           <el-select v-model="searchForm.module" clearable placeholder="请选择模块" style="width: 150px">
@@ -72,7 +72,10 @@
         <el-table-column
           type="index"
           label="序号"
-          width="64"
+          width="72"
+          min-width="72"
+          class-name="col-index"
+          label-class-name="col-index"
           fixed="left"
           :index="(index: number) => (searchForm.pageNum - 1) * searchForm.pageSize + index + 1"
         />
@@ -93,14 +96,17 @@
         </el-table-column>
         <el-table-column prop="operationContent" label="操作内容" min-width="250" show-overflow-tooltip />
         <el-table-column prop="ipAddress" label="IP地址" width="140" />
-        <el-table-column prop="status" label="状态" width="80">
+        <el-table-column prop="status" label="状态" width="96">
           <template #default="{ row }">
-            <el-tag :type="row.status === 'SUCCESS' ? 'success' : 'danger'" size="small">
+            <span
+              class="status-tag"
+              :class="row.status === 'SUCCESS' ? 'status-tag--success' : 'status-tag--danger'"
+            >
               {{ row.status === 'SUCCESS' ? '成功' : '失败' }}
-            </el-tag>
+            </span>
           </template>
         </el-table-column>
-        <el-table-column prop="operationTime" label="操作时间" width="180" />
+        <el-table-column prop="operationTime" label="操作时间" width="176" min-width="176" class-name="col-datetime" label-class-name="col-datetime" />
         <el-table-column label="操作" width="100" fixed="right">
           <template #default="{ row }">
             <el-button link type="primary" size="small" @click="handleViewDetail(row)">

@@ -12,9 +12,9 @@ import javax.validation.constraints.Size;
 @Schema(description = "用户注册请求")
 public class UserRegisterReq {
     
-    @NotBlank(message = "用户名不能为空")
-    @Size(min = 3, max = 20, message = "用户名长度必须在3-20个字符之间")
-    @Schema(description = "用户名", example = "zhangsan")
+    @NotBlank(message = "账号名不能为空")
+    @Size(min = 3, max = 20, message = "账号名长度必须在3-20个字符之间")
+    @Schema(description = "账号名", example = "zhangsan")
     private String username;
     
     @NotBlank(message = "密码不能为空")
@@ -29,7 +29,7 @@ public class UserRegisterReq {
     @Schema(description = "用户输入的验证码")
     private String captchaCode;
     
-    @Schema(description = "昵称", example = "张三")
+    @Schema(description = "显示名", example = "张三")
     private String nickname;
     
     @Email(message = "邮箱格式不正确")

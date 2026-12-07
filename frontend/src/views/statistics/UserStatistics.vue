@@ -132,7 +132,7 @@
         border
         style="width: 100%"
       >
-        <el-table-column type="index" label="排名" width="64" align="center" fixed="left" />
+        <el-table-column type="index" label="排名" width="72" min-width="72" align="center" class-name="col-index" label-class-name="col-index" fixed="left" />
         <el-table-column
           prop="projectName"
           label="项目名称"

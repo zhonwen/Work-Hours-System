@@ -6,7 +6,7 @@
         <el-form-item>
           <el-input
             v-model="searchForm.keyword"
-            placeholder="搜索成员姓名"
+            placeholder="搜索成员显示名"
             :prefix-icon="Search"
             clearable
             style="width: 220px"
@@ -57,11 +57,9 @@
       >
         <!-- 成员头像和基本信息 -->
         <div class="member-header">
-          <el-avatar :size="56" class="member-avatar">
-            {{ (member.nickname || 'U').charAt(0) }}
-          </el-avatar>
+          <el-avatar :size="56" class="member-avatar" :src="resolveAvatarSrc(member.avatarUrl)" />
           <div class="member-basic">
-            <div class="member-name">{{ member.nickname }}</div>
+            <div class="member-name">{{ getUserDisplayName(member) }}</div>
             <div class="member-email">{{ member.email || '无邮箱' }}</div>
           </div>
           <div class="member-tags">
@@ -201,11 +199,11 @@
           <div class="detail-grid">
             <div class="detail-item">
               <span class="label">头像：</span>
-              <el-avatar :size="48">{{ (currentMember.nickname || 'U').charAt(0) }}</el-avatar>
+              <el-avatar :size="48" :src="resolveAvatarSrc(currentMember.avatarUrl)" />
             </div>
             <div class="detail-item">
-              <span class="label">姓名：</span>
-              <span class="value">{{ currentMember.nickname }}</span>
+              <span class="label">显示名：</span>
+              <span class="value">{{ getUserDisplayName(currentMember) }}</span>
             </div>
             <div class="detail-item">
               <span class="label">角色：</span>
@@ -218,7 +216,7 @@
               <span class="value">{{ currentMember.email || '无邮箱' }}</span>
             </div>
             <div class="detail-item">
-              <span class="label">用户名：</span>
+              <span class="label">账号名：</span>
               <span class="value">{{ currentMember.username || '-' }}</span>
             </div>
           </div>
@@ -333,6 +331,7 @@ import {
 } from '@/api/project'
 import { getTasksByProjectId, type TaskInfo } from '@/api/task'
 import { getAllUsers, type UserInfo } from '@/api/user'
+import { resolveAvatarSrc, getUserDisplayName } from '@/config/avatar'
 
 // Props
 const props = defineProps<{
@@ -400,7 +399,7 @@ const compareMembers = (a: any, b: any) => {
   if (searchForm.sortBy === 'totalHours') {
     return getMemberTotalHours(b.userId) - getMemberTotalHours(a.userId)
   }
-  // 默认：负责人 → 项目管理员 → 普通成员 → 访客，同角色按姓名
+  // 默认：负责人 → 项目管理员 → 普通成员 → 访客，同角色按显示名
   const roleOrder = (roleType?: number) => {
     if (roleType === 1) return 0
     if (roleType === 2) return 1
@@ -419,7 +418,8 @@ const filteredMembers = computed(() => {
   if (searchForm.keyword) {
     const keyword = searchForm.keyword.toLowerCase()
     result = result.filter(m =>
-      (m.nickname || '').toLowerCase().includes(keyword) ||
+      getUserDisplayName(m).toLowerCase().includes(keyword) ||
+      (m.username || '').toLowerCase().includes(keyword) ||
       (m.email || '').toLowerCase().includes(keyword)
     )
   }
@@ -651,7 +651,7 @@ const handleViewMember = (member: any) => {
 
 // 分配任务
 const handleAssignTask = (member: any) => {
-  ElMessage.info(`为 ${member.nickname} 分配任务功能待实现`)
+  ElMessage.info(`为 ${getUserDisplayName(member)} 分配任务功能待实现`)
   // TODO: 打开任务分配对话框
 }
 
@@ -694,7 +694,7 @@ const handleChangeRoleSubmit = async () => {
 // 移除成员
 const handleRemoveMember = (member: any) => {
   ElMessageBox.confirm(
-    `确定要移除成员 "${member.nickname}" 吗？移除后将无法访问此项目。`,
+    `确定要移除成员「${getUserDisplayName(member)}」吗？移除后将无法访问此项目。`,
     '警告',
     {
       confirmButtonText: '确定',

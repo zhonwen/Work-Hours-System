@@ -18,6 +18,7 @@ export interface DepartmentInfo {
   remark?: string
   createTime?: string
   updateTime?: string
+  children?: DepartmentInfo[]
 }
 
 /**

@@ -20,7 +20,7 @@ public class OperationLogInfoResp {
     @Schema(description = "操作人ID")
     private Long userId;
 
-    @Schema(description = "操作人用户名")
+    @Schema(description = "操作人账号名")
     private String username;
 
     @Schema(description = "操作类型")

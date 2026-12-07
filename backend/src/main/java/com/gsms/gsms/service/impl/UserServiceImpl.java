@@ -5,6 +5,8 @@ import com.github.pagehelper.PageInfo;
 import com.gsms.gsms.model.entity.User;
 import com.gsms.gsms.model.enums.UserStatus;
 import com.gsms.gsms.model.enums.errorcode.UserErrorCode;
+import com.gsms.gsms.model.enums.errorcode.DepartmentErrorCode;
+import com.gsms.gsms.model.entity.Department;
 import com.gsms.gsms.dto.user.UserInfoResp;
 import com.gsms.gsms.dto.user.UserQueryReq;
 import com.gsms.gsms.dto.user.UserCreateReq;
@@ -129,7 +131,7 @@ public class UserServiceImpl implements UserService {
         User existUser = userMapper.selectByUsername(user.getUsername());
         if (existUser != null) {
             operationLogHelper.logFailure(OperationType.CREATE, OperationModule.USER,
-                    String.format("创建用户: %s", createReq.getUsername()), "用户名已存在");
+                    String.format("创建用户: %s", createReq.getUsername()), "账号名已存在");
             throw new BusinessException(UserErrorCode.USERNAME_EXISTS);
         }
 
@@ -393,7 +395,7 @@ public class UserServiceImpl implements UserService {
 
         String nickname = req.getNickname() == null ? "" : req.getNickname().trim();
         if (nickname.isEmpty()) {
-            throw new BusinessException(CommonErrorCode.PARAM_INVALID.getCode(), "昵称不能为空");
+            throw new BusinessException(CommonErrorCode.PARAM_INVALID.getCode(), "显示名不能为空");
         }
 
         String phone = blankToNull(req.getPhone());
@@ -405,8 +407,16 @@ public class UserServiceImpl implements UserService {
             avatarUrl = normalizePresetAvatar(req.getAvatarUrl().trim());
         }
 
+        Long departmentId = req.getDepartmentId();
+        if (departmentId != null) {
+            Department department = departmentMapper.selectById(departmentId);
+            if (department == null) {
+                throw new BusinessException(DepartmentErrorCode.DEPARTMENT_NOT_FOUND);
+            }
+        }
+
         user.setNickname(nickname);
-        user.setDepartmentDisplay(blankToNull(req.getDepartmentDisplay()));
+        user.setDepartmentId(departmentId);
         user.setPhone(phone);
         user.setEmail(email);
         user.setAvatarUrl(avatarUrl);
@@ -443,7 +453,10 @@ public class UserServiceImpl implements UserService {
         UserProfileResp resp = new UserProfileResp();
         resp.setUsername(user.getUsername());
         resp.setNickname(user.getNickname());
-        resp.setDepartmentDisplay(user.getDepartmentDisplay());
+        resp.setDepartmentId(user.getDepartmentId());
+        if (user.getDepartmentId() != null) {
+            resp.setDepartmentName(cacheService.getDepartmentNameById(user.getDepartmentId()));
+        }
         resp.setPhone(user.getPhone());
         resp.setEmail(user.getEmail());
         resp.setAvatarUrl(user.getAvatarUrl());

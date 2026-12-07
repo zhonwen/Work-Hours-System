@@ -30,6 +30,8 @@ export const useAuthStore = defineStore('auth', () => {
   const token = ref<string>('')
   const userId = ref<number>(0)
   const username = ref<string>('')
+  /** 显示名（nickname），界面展示优先用此字段 */
+  const nickname = ref<string>('')
   const avatarUrl = ref<string>('')
   const permissions = ref<Set<string>>(new Set())
   const userRoles = ref<RoleInfo[]>([])
@@ -39,9 +41,14 @@ export const useAuthStore = defineStore('auth', () => {
 
   // 计算属性
   const isAuthenticated = computed(() => !!token.value)
+  /** 展示用名称：显示名 → 账号名 → 用户 */
+  const displayName = computed(
+    () => (nickname.value || username.value || '').trim() || '用户'
+  )
   const currentUser = computed(() => ({
     id: userId.value,
     username: username.value,
+    nickname: nickname.value,
     avatarUrl: avatarUrl.value
   }))
 
@@ -78,6 +85,7 @@ export const useAuthStore = defineStore('auth', () => {
     authLoaded.value = false
     permissions.value.clear()
     userRoles.value = []
+    nickname.value = ''
     avatarUrl.value = ''
     refreshPromise = null
 
@@ -88,7 +96,7 @@ export const useAuthStore = defineStore('auth', () => {
       console.log('从 token 解析的 userId:', payload.userId)
     }
 
-    // 设置用户名
+    // 设置账号名
     if (usernameValue) {
       username.value = usernameValue
     } else if (payload && payload.username) {
@@ -101,6 +109,7 @@ export const useAuthStore = defineStore('auth', () => {
     if (username.value) {
       localStorage.setItem('username', username.value)
     }
+    localStorage.removeItem('nickname')
     localStorage.removeItem('avatarUrl')
   }
 
@@ -111,6 +120,7 @@ export const useAuthStore = defineStore('auth', () => {
     token.value = ''
     userId.value = 0
     username.value = ''
+    nickname.value = ''
     avatarUrl.value = ''
     permissions.value.clear()
     userRoles.value = []
@@ -121,11 +131,21 @@ export const useAuthStore = defineStore('auth', () => {
     localStorage.removeItem('token')
     localStorage.removeItem('userId')
     localStorage.removeItem('username')
+    localStorage.removeItem('nickname')
     localStorage.removeItem('avatarUrl')
     // 用户偏好与业务缓存（避免换账号残留）
     localStorage.removeItem('teamMaster_theme')
     localStorage.removeItem('recentProjects')
     localStorage.removeItem('gsms.projectStatistics.projectId')
+  }
+
+  const setNickname = (name: string) => {
+    nickname.value = (name || '').trim()
+    if (nickname.value) {
+      localStorage.setItem('nickname', nickname.value)
+    } else {
+      localStorage.removeItem('nickname')
+    }
   }
 
   const setAvatarUrl = (url: string) => {
@@ -149,6 +169,7 @@ export const useAuthStore = defineStore('auth', () => {
       token.value = savedToken
       userId.value = savedUserId ? parseInt(savedUserId) : 0
       username.value = savedUsername || ''
+      nickname.value = localStorage.getItem('nickname') || ''
       avatarUrl.value = localStorage.getItem('avatarUrl') || ''
 
       // 验证 token 是否有效
@@ -294,16 +315,19 @@ export const useAuthStore = defineStore('auth', () => {
     token,
     userId,
     username,
+    nickname,
     avatarUrl,
     permissions,
     userRoles,
     authLoaded,
     // 计算属性
     isAuthenticated,
+    displayName,
     currentUser,
     // 方法
     setAuth,
     clearAuth,
+    setNickname,
     setAvatarUrl,
     restoreAuth,
     getCurrentUserId,

@@ -61,7 +61,7 @@
           </div>
         </template>
         <el-table :data="list" stripe v-loading="loading" border row-key="id">
-          <el-table-column type="index" label="序号" width="64" fixed="left" />
+          <el-table-column type="index" label="序号" width="72" min-width="72" class-name="col-index" label-class-name="col-index" fixed="left" />
           <el-table-column prop="name" label="部门名称" min-width="150" fixed="left" />
           <el-table-column label="父部门" min-width="120">
             <template #default="{ row }">
@@ -69,9 +69,9 @@
             </template>
           </el-table-column>
           <el-table-column prop="remark" label="备注" min-width="180" show-overflow-tooltip />
-          <el-table-column label="创建时间" width="180">
+          <el-table-column label="创建时间" width="176" min-width="176" class-name="col-datetime" label-class-name="col-datetime">
             <template #default="{ row }">
-              {{ formatDate(row.createTime) }}
+              <span class="cell-nowrap cell-muted">{{ formatDate(row.createTime) }}</span>
             </template>
           </el-table-column>
           <el-table-column label="操作" width="280" fixed="right">

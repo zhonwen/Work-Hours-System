@@ -10,7 +10,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 @Schema(description = "用户查询请求")
 public class UserQueryReq extends BasePageQuery {
 
-    @Schema(description = "用户名（模糊匹配）", example = "admin")
+    @Schema(description = "账号名（模糊匹配）", example = "admin")
     private String username;
 
     @Schema(description = "用户状态", example = "NORMAL")

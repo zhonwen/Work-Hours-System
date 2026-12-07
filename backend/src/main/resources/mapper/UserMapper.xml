@@ -96,11 +96,11 @@
         WHERE id = #{id}
     </update>
 
-    <!-- 更新个人资料（允许清空手机/邮箱） -->
+    <!-- 更新个人资料（允许清空手机/邮箱/部门） -->
     <update id="updateProfile" parameterType="com.gsms.gsms.model.entity.User">
         UPDATE `sys_user`
         SET nickname = #{nickname},
-            department_display = #{departmentDisplay},
+            department_id = #{departmentId},
             phone = #{phone},
             email = #{email},
             avatar_url = #{avatarUrl},

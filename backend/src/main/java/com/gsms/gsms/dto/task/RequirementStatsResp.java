@@ -27,7 +27,7 @@ public class RequirementStatsResp {
     @Schema(description = "负责人ID")
     private Long assigneeId;
 
-    @Schema(description = "负责人姓名")
+    @Schema(description = "负责人显示名")
     private String assigneeName;
 
     @Schema(description = "预估工时")

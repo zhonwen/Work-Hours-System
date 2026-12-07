@@ -144,9 +144,9 @@
                 </el-tag>
               </template>
             </el-table-column>
-            <el-table-column prop="planEndDate" label="计划结束" width="110">
+            <el-table-column prop="planEndDate" label="计划结束" width="128" min-width="128" class-name="col-date" label-class-name="col-date">
               <template #default="{ row }">
-                {{ row.planEndDate || '-' }}
+                <span class="cell-nowrap">{{ row.planEndDate || '-' }}</span>
               </template>
             </el-table-column>
             <el-table-column label="操作" width="100" fixed="right">

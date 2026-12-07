@@ -18,8 +18,17 @@ public class ProjectMemberResp {
     @Schema(description = "用户ID")
     private Long userId;
 
-    @Schema(description = "用户昵称")
+    @Schema(description = "显示名")
     private String nickname;
+
+    @Schema(description = "账号名")
+    private String username;
+
+    @Schema(description = "邮箱")
+    private String email;
+
+    @Schema(description = "头像：preset:userN 或 /uploads/...")
+    private String avatarUrl;
 
     @Schema(description = "角色类型 1:项目管理员 2:项目成员 3:只读访客")
     private Integer roleType;
@@ -54,6 +63,30 @@ public class ProjectMemberResp {
 
     public void setNickname(String nickname) {
         this.nickname = nickname;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getAvatarUrl() {
+        return avatarUrl;
+    }
+
+    public void setAvatarUrl(String avatarUrl) {
+        this.avatarUrl = avatarUrl;
     }
 
     public Integer getRoleType() {

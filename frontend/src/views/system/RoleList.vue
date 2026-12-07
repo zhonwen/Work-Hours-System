@@ -45,9 +45,9 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="创建时间" width="180">
+        <el-table-column label="创建时间" width="176" min-width="176" class-name="col-datetime" label-class-name="col-datetime">
           <template #default="{ row }">
-            {{ formatDate(row.createTime) }}
+            <span class="cell-nowrap cell-muted">{{ formatDate(row.createTime) }}</span>
           </template>
         </el-table-column>
         <el-table-column label="操作" width="280" fixed="right">
@@ -197,8 +197,8 @@
       <div class="user-list">
         <el-table :data="roleUsers" stripe border max-height="400">
           <el-table-column prop="id" label="用户ID" width="80" />
-          <el-table-column prop="username" label="用户名" width="150" />
-          <el-table-column prop="nickname" label="姓名" width="150" />
+          <el-table-column prop="username" label="账号名" width="150" />
+          <el-table-column prop="nickname" label="显示名" width="150" />
         </el-table>
         <el-empty v-if="roleUsers.length === 0" description="暂无用户" />
       </div>

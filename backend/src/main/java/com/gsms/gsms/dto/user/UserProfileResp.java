@@ -8,14 +8,17 @@ import io.swagger.v3.oas.annotations.media.Schema;
 @Schema(description = "个人资料响应")
 public class UserProfileResp {
 
-    @Schema(description = "用户名（只读）")
+    @Schema(description = "账号名（只读）")
     private String username;
 
-    @Schema(description = "昵称")
+    @Schema(description = "显示名")
     private String nickname;
 
-    @Schema(description = "个人资料部门（自由文本）")
-    private String departmentDisplay;
+    @Schema(description = "部门ID（关联部门管理）")
+    private Long departmentId;
+
+    @Schema(description = "部门名称")
+    private String departmentName;
 
     @Schema(description = "手机")
     private String phone;
@@ -45,12 +48,20 @@ public class UserProfileResp {
         this.nickname = nickname;
     }
 
-    public String getDepartmentDisplay() {
-        return departmentDisplay;
+    public Long getDepartmentId() {
+        return departmentId;
     }
 
-    public void setDepartmentDisplay(String departmentDisplay) {
-        this.departmentDisplay = departmentDisplay;
+    public void setDepartmentId(Long departmentId) {
+        this.departmentId = departmentId;
+    }
+
+    public String getDepartmentName() {
+        return departmentName;
+    }
+
+    public void setDepartmentName(String departmentName) {
+        this.departmentName = departmentName;
     }
 
     public String getPhone() {

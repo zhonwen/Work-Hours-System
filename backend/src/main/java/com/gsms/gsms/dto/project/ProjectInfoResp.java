@@ -39,7 +39,7 @@ public class ProjectInfoResp {
     @Schema(description = "公告最后更新人ID")
     private Long announcementUpdateUserId;
 
-    @Schema(description = "公告最后更新人姓名")
+    @Schema(description = "公告最后更新人显示名")
     private String announcementUpdateUserName;
 
     @Schema(description = "公告最后更新时间")
@@ -79,13 +79,13 @@ public class ProjectInfoResp {
     @Schema(description = "创建人ID")
     private Long createUserId;
 
-    @Schema(description = "创建人姓名")
+    @Schema(description = "创建人显示名")
     private String createUserName;
 
     @Schema(description = "更新人ID")
     private Long updateUserId;
 
-    @Schema(description = "更新人姓名")
+    @Schema(description = "更新人显示名")
     private String updateUserName;
 
     @Schema(description = "创建时间", type = "string", example = "2024-01-01 10:30:00")

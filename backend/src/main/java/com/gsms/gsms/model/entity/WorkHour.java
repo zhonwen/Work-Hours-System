@@ -28,9 +28,9 @@ public class WorkHour {
     private Long userId;
 
     /**
-     * 用户显示名（关联查询：优先昵称）
+     * 用户显示名（关联查询：优先显示名）
      */
-    @Schema(description = "用户名/昵称")
+    @Schema(description = "账号名/显示名")
     private String userName;
 
     /**

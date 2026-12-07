@@ -11,7 +11,7 @@ import com.gsms.gsms.infra.exception.ErrorCode;
 public enum UserErrorCode implements ErrorCode {
     
     // ========== 业务验证错误（建议HTTP 400） ==========
-    USERNAME_EXISTS(2001, "用户名已存在"),
+    USERNAME_EXISTS(2001, "账号名已存在"),
     USER_NOT_FOUND(2002, "用户不存在"),            // 也可 HTTP 404
     PASSWORD_ERROR(2003, "密码错误"),               // 也可 HTTP 401
     EMAIL_FORMAT_ERROR(2004, "邮箱格式错误"),

@@ -248,7 +248,7 @@
                       {{ sub.assigneeName || '-' }}
                     </template>
                   </el-table-column>
-                  <el-table-column prop="planEndDate" label="计划结束" width="110">
+                  <el-table-column prop="planEndDate" label="计划结束" width="128" min-width="128" class-name="col-date" label-class-name="col-date">
                     <template #default="{ row: sub }">
                       {{ formatDate(sub.planEndDate) }}
                     </template>
@@ -285,7 +285,10 @@
         <el-table-column
           type="index"
           label="序号"
-          width="64"
+          width="72"
+          min-width="72"
+          class-name="col-index"
+          label-class-name="col-index"
           fixed="left"
           :index="(index: number) => (searchForm.pageNum - 1) * searchForm.pageSize + index + 1"
         />
@@ -308,9 +311,9 @@
           </template>
         </el-table-column>
         <el-table-column prop="assigneeName" label="负责人" width="110" />
-        <el-table-column prop="planEndDate" label="计划结束" width="110">
+        <el-table-column prop="planEndDate" label="计划结束" width="128" min-width="128" class-name="col-date" label-class-name="col-date">
           <template #default="{ row }">
-            {{ formatDate(row.planEndDate) }}
+            <span class="cell-nowrap">{{ formatDate(row.planEndDate) }}</span>
           </template>
         </el-table-column>
 

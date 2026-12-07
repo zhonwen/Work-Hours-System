@@ -36,7 +36,7 @@
           <el-form-item prop="username">
             <el-input
               v-model="loginForm.username"
-              placeholder="请输入用户名"
+              placeholder="请输入账号名"
               :prefix-icon="User"
               clearable
               autocomplete="username"
@@ -130,7 +130,7 @@ const loginForm = reactive({
 })
 
 const rules = {
-  username: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
+  username: [{ required: true, message: '请输入账号名', trigger: 'blur' }],
   password: [{ required: true, message: '请输入密码', trigger: 'blur' }],
   captchaCode: [{ required: true, message: '请输入验证码', trigger: 'blur' }]
 }
@@ -334,7 +334,7 @@ onMounted(() => {
 }
 
 .login-form {
-  /* 统一：用户名 / 密码 / 验证码输入框 / 验证码图 / 登录按钮 同一高度 */
+  /* 统一：账号名 / 密码 / 验证码输入框 / 验证码图 / 登录按钮 同一高度 */
   --login-control-height: 56px;
   --el-component-size: var(--login-control-height);
   --el-component-size-large: var(--login-control-height);
@@ -380,6 +380,12 @@ onMounted(() => {
   height: var(--login-control-height) !important;
   line-height: var(--login-control-height) !important;
   font-size: 16px !important;
+}
+
+/* 覆盖全局 12px placeholder，与登录输入字号一致 */
+.login-form :deep(.el-input__inner::placeholder) {
+  font-size: 15px !important;
+  color: #8f959e;
 }
 
 .login-form :deep(.el-input__prefix),

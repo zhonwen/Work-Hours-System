@@ -168,7 +168,7 @@
           <strong>{{ statistics.monthLeaveHours }}</strong> 小时
         </div>
         <el-table :data="monthLeaveItems" border stripe size="small">
-          <el-table-column prop="workDate" label="日期" width="120" />
+          <el-table-column prop="workDate" label="日期" width="128" min-width="128" class-name="col-date" label-class-name="col-date" />
           <el-table-column label="请假类型" min-width="120" show-overflow-tooltip>
             <template #default="{ row }">
               {{ row.leaveTypeName || '-' }}

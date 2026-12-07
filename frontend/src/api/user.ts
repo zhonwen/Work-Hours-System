@@ -132,7 +132,8 @@ export const updateUserPreference = (data: { themeId: string }) => {
 export interface UserProfile {
   username?: string
   nickname: string
-  departmentDisplay?: string
+  departmentId?: number | null
+  departmentName?: string
   phone?: string
   email?: string
   avatarUrl?: string
@@ -144,7 +145,7 @@ export const getUserProfile = () => {
 
 export const updateUserProfile = (data: {
   nickname: string
-  departmentDisplay?: string
+  departmentId?: number | null
   phone?: string
   email?: string
   avatarUrl?: string

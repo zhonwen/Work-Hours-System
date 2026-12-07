@@ -40,7 +40,7 @@
     <!-- 迭代列表 -->
     <el-card class="table-card">
       <el-table :data="iterationList" stripe v-loading="loading" border>
-        <el-table-column type="index" label="序号" width="64" fixed="left" />
+        <el-table-column type="index" label="序号" width="72" min-width="72" class-name="col-index" label-class-name="col-index" fixed="left" />
         <el-table-column prop="name" label="迭代名称" min-width="200" fixed="left" />
         <el-table-column prop="description" label="描述" min-width="250" show-overflow-tooltip />
         <el-table-column label="所属项目" width="200">
@@ -72,7 +72,7 @@
           </template>
         </el-table-column>
         <el-table-column prop="createUserName" label="创建人" width="120" />
-        <el-table-column prop="createTime" label="创建时间" width="180" />
+        <el-table-column prop="createTime" label="创建时间" width="176" min-width="176" class-name="col-datetime" label-class-name="col-datetime" />
         <el-table-column label="操作" width="200" fixed="right">
           <template #default="{ row }">
             <el-button link type="primary" :icon="View" @click="handleView(row)">查看</el-button>

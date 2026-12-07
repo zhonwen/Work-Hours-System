@@ -345,9 +345,24 @@
   --el-table-row-hover-bg-color: var(--fill-1, #f7f8fa);
 }
 
+/* 仅调垂直间距；左右留白交给 .cell（默认 0 12px），避免与列宽叠加导致 el-tag 被裁切出省略号点 */
 .el-table th.el-table__cell,
 .el-table td.el-table__cell {
-  padding: 10px 16px;
+  padding: 10px 0;
+}
+
+/* 序号列：避免「序号」表头折行 */
+.el-table .el-table__cell.col-index .cell,
+.el-table th.el-table__cell.col-index .cell {
+  padding-left: 8px;
+  padding-right: 8px;
+  white-space: nowrap;
+}
+
+/* 日期/时间列禁止折行 */
+.el-table .el-table__cell.col-date .cell,
+.el-table .el-table__cell.col-datetime .cell {
+  white-space: nowrap;
 }
 
 .el-table th.el-table__cell {
@@ -394,8 +409,9 @@
   white-space: nowrap;
 }
 
-/* 状态标签：浅底 + 圆点，禁止换行 */
-.status-tag {
+/* 状态标签：浅底 + 圆点，禁止换行（表格内同样生效） */
+.status-tag,
+.el-table .status-tag {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -412,7 +428,8 @@
   max-width: 100%;
 }
 
-.status-tag::before {
+.status-tag::before,
+.el-table .status-tag::before {
   content: '';
   width: 6px;
   height: 6px;
@@ -421,33 +438,39 @@
   flex-shrink: 0;
 }
 
-.status-tag--info {
-  color: var(--primary, #3370fe);
-  background: var(--primary-tint, #eef3ff);
+.status-tag--info,
+.el-table .status-tag--info {
+  color: #3370fe;
+  background: #eef3ff;
 }
 
-.status-tag--success {
-  color: var(--success, #2ea44f);
-  background: var(--success-tint, #e8f5ee);
+.status-tag--success,
+.el-table .status-tag--success {
+  color: #2ea44f;
+  background: #e8f5ee;
 }
 
-.status-tag--warning {
-  color: var(--warning, #d4790c);
-  background: var(--warning-tint, #fdf3e7);
+.status-tag--warning,
+.el-table .status-tag--warning {
+  color: #d4790c;
+  background: #fdf3e7;
 }
 
-.status-tag--danger {
-  color: var(--danger, #d83931);
-  background: var(--danger-tint, #fbeae9);
+.status-tag--danger,
+.el-table .status-tag--danger {
+  color: #d83931;
+  background: #fbeae9;
 }
 
-.status-tag--neutral {
-  color: var(--text-2, #646a73);
-  background: var(--fill-2, #f0f1f3);
+.status-tag--neutral,
+.el-table .status-tag--neutral {
+  color: #646a73;
+  background: #f0f1f3;
 }
 
-.status-tag--neutral::before {
-  background: var(--text-3, #8f959e);
+.status-tag--neutral::before,
+.el-table .status-tag--neutral::before {
+  background: #8f959e;
 }
 
 /* 空状态 */

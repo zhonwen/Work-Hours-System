@@ -41,3 +41,17 @@ export function resolveAvatarSrc(avatarUrl?: string | null): string {
 export function isPresetAvatar(avatarUrl?: string | null): boolean {
   return !!avatarUrl && /^preset:user[1-4]$/.test(avatarUrl.trim())
 }
+
+/** 展示名：显示名 → 账号名 → 用户ID */
+export function getUserDisplayName(user?: {
+  nickname?: string | null
+  username?: string | null
+  userId?: number | null
+  id?: number | null
+} | null): string {
+  if (!user) return '未命名'
+  const name = (user.nickname || user.username || '').trim()
+  if (name) return name
+  const uid = user.userId ?? user.id
+  return uid != null ? `用户${uid}` : '未命名'
+}

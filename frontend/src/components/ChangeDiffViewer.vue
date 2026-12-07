@@ -57,8 +57,8 @@ const props = defineProps<{
 const getFieldLabel = (field: string): string => {
   const fieldMap: Record<string, string> = {
     id: 'ID',
-    username: '用户名',
-    nickname: '昵称',
+    username: '账号名',
+    nickname: '显示名',
     email: '邮箱',
     phone: '手机号',
     status: '状态',

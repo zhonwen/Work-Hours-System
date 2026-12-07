@@ -6,8 +6,8 @@
 
     <div class="settings-panel">
       <div class="settings-section">
-        <h3 class="section-title">外观偏好</h3>
-        <p class="section-desc">菜单颜色将按账号保存，换设备登录后自动恢复</p>
+        <p class="section-title">外观偏好</p>
+        
 
         <div class="theme-grid" v-loading="loading">
           <button
@@ -77,7 +77,10 @@ onMounted(async () => {
 }
 
 .settings-section .section-title {
-  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 15px 0;
+  line-height: 1.4;
 }
 
 .section-desc {

@@ -187,7 +187,7 @@ const fetchUserMenus = async () => {
   }
 }
 
-const username = computed(() => authStore.username || '用户')
+const username = computed(() => authStore.displayName)
 const userAvatar = computed(() => resolveAvatarSrc(authStore.avatarUrl))
 
 // 侧边栏折叠状态（从 localStorage 读取，默认 false）
@@ -314,6 +314,9 @@ onMounted(async () => {
   themeStore.loadPreferenceFromServer().catch(() => {})
   getUserProfile()
     .then((profile) => {
+      if (profile?.nickname) {
+        authStore.setNickname(profile.nickname)
+      }
       if (profile?.avatarUrl) {
         authStore.setAvatarUrl(profile.avatarUrl)
       }

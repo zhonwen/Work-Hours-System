@@ -52,7 +52,7 @@
           >
             <!-- 展开箭头独占首列，对齐首页待办树表 -->
             <el-table-column width="44" class-name="expand-col" />
-            <el-table-column label="序号" width="64" class-name="index-col" align="center">
+            <el-table-column label="序号" width="72" min-width="72" class-name="index-col col-index" label-class-name="col-index" align="center">
               <template #default="{ row }">
                 <span class="task-index" :class="{ 'is-subtask': row.isSubtask }">{{ row.indexLabel }}</span>
               </template>

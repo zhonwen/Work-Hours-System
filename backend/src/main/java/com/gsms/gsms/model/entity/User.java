@@ -24,9 +24,9 @@ public class User {
     private Long id;
 
     /**
-     * 用户名
+     * 账号名
      */
-    @Schema(description = "用户名")
+    @Schema(description = "账号名")
     private String username;
 
     /**
@@ -36,9 +36,9 @@ public class User {
     private String password;
 
     /**
-     * 昵称
+     * 显示名
      */
-    @Schema(description = "昵称")
+    @Schema(description = "显示名")
     private String nickname;
 
     /**

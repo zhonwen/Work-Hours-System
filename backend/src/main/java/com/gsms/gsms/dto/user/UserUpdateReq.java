@@ -17,8 +17,8 @@ public class UserUpdateReq {
     @Schema(description = "用户ID", example = "1")
     private Long id;
 
-    @Schema(description = "用户名", example = "zhangsan")
-    @Size(min = 3, max = 20, message = "用户名长度必须在3-20个字符之间")
+    @Schema(description = "账号名", example = "zhangsan")
+    @Size(min = 3, max = 20, message = "账号名长度必须在3-20个字符之间")
     private String username;
 
     @Schema(description = "密码", example = "123456")
@@ -33,7 +33,7 @@ public class UserUpdateReq {
     private String confirmPassword;
 
 
-    @Schema(description = "昵称", example = "张三")
+    @Schema(description = "显示名", example = "张三")
     private String nickname;
 
     @Email(message = "邮箱格式不正确")

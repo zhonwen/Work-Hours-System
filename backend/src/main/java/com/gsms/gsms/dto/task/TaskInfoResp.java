@@ -79,7 +79,7 @@ public class TaskInfoResp {
     @Schema(description = "负责人ID")
     private Long assigneeId;
 
-    @Schema(description = "负责人姓名")
+    @Schema(description = "负责人显示名")
     private String assigneeName;
 
     @Schema(description = "任务状态")
@@ -108,13 +108,13 @@ public class TaskInfoResp {
     @Schema(description = "创建人ID")
     private Long createUserId;
 
-    @Schema(description = "创建人姓名")
+    @Schema(description = "创建人显示名")
     private String createUserName;
 
     @Schema(description = "更新人ID")
     private Long updateUserId;
 
-    @Schema(description = "更新人姓名")
+    @Schema(description = "更新人显示名")
     private String updateUserName;
 
     @Schema(description = "创建时间", type = "string", example = "2024-01-01 10:30:00")

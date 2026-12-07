@@ -317,7 +317,7 @@
           </div>
         </div>
         <el-table :data="pagedWorkHours" stripe border style="width: 100%">
-          <el-table-column prop="workDate" label="日期" width="120" />
+          <el-table-column prop="workDate" label="日期" width="128" min-width="128" class-name="col-date" label-class-name="col-date" />
           <el-table-column label="成员" width="140">
             <template #default="{ row }">
               <div class="user-cell">

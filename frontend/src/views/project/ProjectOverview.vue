@@ -143,9 +143,9 @@
           <!-- 负责人（managerId）固定左侧 -->
           <div class="owner-slot">
             <div v-if="ownerMember" class="member-card owner-card">
-              <el-avatar :size="40">{{ ownerMember.nickname?.charAt(0) || '?' }}</el-avatar>
+              <el-avatar :size="40" :src="resolveAvatarSrc(ownerMember.avatarUrl)" />
               <div class="member-info">
-                <div class="member-name">{{ ownerMember.nickname || '未命名' }}</div>
+                <div class="member-name">{{ getUserDisplayName(ownerMember) }}</div>
                 <div class="member-role-row">
                   <el-tag type="warning" size="small" effect="plain">负责人</el-tag>
                   <el-tag
@@ -160,7 +160,7 @@
               </div>
             </div>
             <div v-else class="member-card owner-card owner-empty">
-              <el-avatar :size="40">?</el-avatar>
+              <el-avatar :size="40" :src="resolveAvatarSrc(null)" />
               <div class="member-info">
                 <div class="member-name">未指定负责人</div>
                 <div class="member-role">请在项目设置中指定</div>
@@ -177,9 +177,9 @@
               :key="member.userId"
               class="member-card"
             >
-              <el-avatar :size="36">{{ member.nickname?.charAt(0) }}</el-avatar>
+              <el-avatar :size="36" :src="resolveAvatarSrc(member.avatarUrl)" />
               <div class="member-info">
-                <div class="member-name">{{ member.nickname }}</div>
+                <div class="member-name">{{ getUserDisplayName(member) }}</div>
                 <div class="member-role-row">
                   <el-tag
                     v-if="member.roleType === 1"
@@ -361,6 +361,7 @@ import {
   updateProjectAnnouncement
 } from '@/api/project'
 import { getAllUsers, type UserInfo } from '@/api/user'
+import { resolveAvatarSrc, getUserDisplayName } from '@/config/avatar'
 import { getTasksByProjectId, type TaskInfo } from '@/api/task'
 import { getIterationList, type IterationInfo } from '@/api/iteration'
 import { getWorkHoursByProjectId, type WorkHourInfo } from '@/api/workhour'
@@ -379,6 +380,9 @@ const emit = defineEmits<{
 interface OverviewMember {
   userId: number
   nickname?: string
+  username?: string
+  avatarUrl?: string
+  email?: string
   roleType?: number
 }
 
@@ -455,6 +459,8 @@ const ownerMember = computed<OverviewMember | null>(() => {
     return {
       userId: Number(fromUsers.id),
       nickname: fromUsers.nickname,
+      username: fromUsers.username,
+      avatarUrl: (fromUsers as any).avatarUrl,
       roleType: 1
     }
   }
@@ -468,7 +474,7 @@ const scrollableMembers = computed(() => {
   return members.value.filter(m => Number(m.userId) !== Number(managerId))
 })
 
-const managerName = computed(() => ownerMember.value?.nickname || '未指定')
+const managerName = computed(() => getUserDisplayName(ownerMember.value) || '未指定')
 
 const applyAnnouncementFromProject = (res: any) => {
   announcementContent.value = res?.announcement || ''
@@ -753,7 +759,7 @@ const handleRemoveMember = async (member: OverviewMember) => {
   }
   try {
     await ElMessageBox.confirm(
-      `确定要移除成员 "${member.nickname}" 吗？移除后将无法访问此项目。`,
+      `确定要移除成员「${getUserDisplayName(member)}」吗？移除后将无法访问此项目。`,
       '警告',
       {
         confirmButtonText: '确定',

@@ -150,8 +150,8 @@ const isCollapse = ref(localStorage.getItem('sidebarCollapsed') === 'true')
 // 当前激活的菜单
 const activeMenu = computed(() => route.path)
 
-// 用户名
-const username = computed(() => authStore.username || localStorage.getItem('username') || '用户')
+// 展示名（显示名优先，回退账号名）
+const username = computed(() => authStore.displayName)
 const userAvatar = computed(() => resolveAvatarSrc(authStore.avatarUrl))
 
 // 加载用户菜单
@@ -213,6 +213,9 @@ onMounted(async () => {
   themeStore.loadPreferenceFromServer().catch(() => {})
   getUserProfile()
     .then((profile) => {
+      if (profile?.nickname) {
+        authStore.setNickname(profile.nickname)
+      }
       if (profile?.avatarUrl) {
         authStore.setAvatarUrl(profile.avatarUrl)
       }

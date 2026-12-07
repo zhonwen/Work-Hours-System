@@ -11,14 +11,13 @@ import javax.validation.constraints.Size;
 @Schema(description = "个人资料更新请求")
 public class UserProfileUpdateReq {
 
-    @NotBlank(message = "昵称不能为空")
-    @Size(max = 50, message = "昵称长度不能超过50")
-    @Schema(description = "昵称", example = "张三")
+    @NotBlank(message = "显示名不能为空")
+    @Size(max = 50, message = "显示名长度不能超过50")
+    @Schema(description = "显示名", example = "张三")
     private String nickname;
 
-    @Size(max = 50, message = "部门长度不能超过50")
-    @Schema(description = "个人资料部门（自由文本）")
-    private String departmentDisplay;
+    @Schema(description = "部门ID（选填，关联部门管理；传 null 清空）")
+    private Long departmentId;
 
     @Schema(description = "手机（选填）", example = "13800138000")
     private String phone;
@@ -37,12 +36,12 @@ public class UserProfileUpdateReq {
         this.nickname = nickname;
     }
 
-    public String getDepartmentDisplay() {
-        return departmentDisplay;
+    public Long getDepartmentId() {
+        return departmentId;
     }
 
-    public void setDepartmentDisplay(String departmentDisplay) {
-        this.departmentDisplay = departmentDisplay;
+    public void setDepartmentId(Long departmentId) {
+        this.departmentId = departmentId;
     }
 
     public String getPhone() {

@@ -9,7 +9,7 @@
       <div class="header-right">
         <el-input
           v-model="searchForm.username"
-          placeholder="搜索用户名"
+          placeholder="搜索账号名"
           :prefix-icon="Search"
           clearable
           style="width: 200px; margin-right: 16px"
@@ -18,7 +18,7 @@
         />
         <el-input
           v-model="searchForm.nickname"
-          placeholder="搜索姓名"
+          placeholder="搜索显示名"
           clearable
           style="width: 200px; margin-right: 16px"
           @clear="handleSearch"
@@ -35,24 +35,30 @@
         <el-table-column
           type="index"
           label="序号"
-          width="64"
+          width="72"
+          min-width="72"
+          class-name="col-index"
+          label-class-name="col-index"
           fixed="left"
           :index="(index: number) => (searchForm.pageNum - 1) * searchForm.pageSize + index + 1"
         />
-        <el-table-column prop="username" label="用户名" min-width="120" fixed="left" />
-        <el-table-column prop="nickname" label="姓名" min-width="100" />
-        <el-table-column prop="email" label="邮箱" min-width="180" />
-        <el-table-column prop="departmentName" label="公司/部门" min-width="120" />
-        <el-table-column prop="status" label="状态" width="80">
+        <el-table-column prop="username" label="账号名" min-width="120" fixed="left" />
+        <el-table-column prop="nickname" label="显示名/姓名" min-width="150" />
+        <el-table-column prop="email" label="邮箱" min-width="210" />
+        <el-table-column prop="departmentName" label="公司/部门" min-width="200" />
+        <el-table-column prop="status" label="状态" width="96">
           <template #default="{ row }">
-            <el-tag :type="row.status === 'NORMAL' ? 'success' : 'danger'" size="small">
+            <span
+              class="status-tag"
+              :class="row.status === 'NORMAL' ? 'status-tag--success' : 'status-tag--danger'"
+            >
               {{ row.status === 'NORMAL' ? '正常' : '禁用' }}
-            </el-tag>
+            </span>
           </template>
         </el-table-column>
-        <el-table-column label="创建时间" width="180">
+        <el-table-column label="创建时间" width="176" min-width="176" class-name="col-datetime" label-class-name="col-datetime">
           <template #default="{ row }">
-            {{ formatDate(row.createTime) }}
+            <span class="cell-nowrap cell-muted">{{ formatDate(row.createTime) }}</span>
           </template>
         </el-table-column>
         <el-table-column label="操作" width="350" fixed="right">
@@ -143,14 +149,14 @@
         :rules="editFormRules"
         label-width="100px"
       >
-        <el-form-item label="用户名" prop="username">
-          <el-input v-model="editForm.username" name="username" autocomplete="username" :disabled="isEdit" placeholder="请输入用户名" />
+        <el-form-item label="账号名" prop="username">
+          <el-input v-model="editForm.username" name="username" autocomplete="username" :disabled="isEdit" placeholder="请输入账号名" />
         </el-form-item>
         <el-form-item v-if="!isEdit" label="密码" prop="password">
           <el-input v-model="editForm.password" name="password" autocomplete="new-password" type="password" show-password placeholder="请输入密码" />
         </el-form-item>
-        <el-form-item label="姓名" prop="nickname">
-          <el-input v-model="editForm.nickname" name="nickname" autocomplete="name" placeholder="请输入姓名" />
+        <el-form-item label="显示名" prop="nickname">
+          <el-input v-model="editForm.nickname" name="nickname" autocomplete="nickname" placeholder="请输入显示名" />
         </el-form-item>
         <el-form-item label="部门" prop="departmentId">
           <el-tree-select
@@ -356,15 +362,15 @@ const resetPasswordForm = reactive({
 // 表单验证规则
 const editFormRules: FormRules = {
   username: [
-    { required: true, message: '请输入用户名', trigger: 'blur' },
-    { min: 3, max: 20, message: '用户名长度在 3 到 20 个字符', trigger: 'blur' }
+    { required: true, message: '请输入账号名', trigger: 'blur' },
+    { min: 3, max: 20, message: '账号名长度在 3 到 20 个字符', trigger: 'blur' }
   ],
   password: [
     { required: true, message: '请输入密码', trigger: 'blur' },
     { min: 6, max: 20, message: '密码长度在 6 到 20 个字符', trigger: 'blur' }
   ],
   nickname: [
-    { required: true, message: '请输入姓名', trigger: 'blur' }
+    { required: true, message: '请输入显示名', trigger: 'blur' }
   ],
   email: [
     { type: 'email', message: '请输入正确的邮箱地址', trigger: 'blur' }

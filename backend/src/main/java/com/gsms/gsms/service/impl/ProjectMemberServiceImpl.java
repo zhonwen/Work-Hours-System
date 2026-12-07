@@ -86,9 +86,20 @@ public class ProjectMemberServiceImpl implements ProjectMemberService {
             resp.setRoleType(member.getRoleType());
             resp.setCreateTime(member.getCreateTime());
 
-            // 填充用户名
-            String nickname = cacheService.getUserNicknameById(member.getUserId());
-            resp.setNickname(nickname);
+            // 填充用户展示信息（昵称优先，否则用户名）
+            cacheService.getUserById(member.getUserId()).ifPresent(user -> {
+                String nickname = user.getNickname();
+                if (nickname == null || nickname.trim().isEmpty()) {
+                    nickname = user.getUsername();
+                }
+                resp.setNickname(nickname);
+                resp.setUsername(user.getUsername());
+                resp.setEmail(user.getEmail());
+                resp.setAvatarUrl(user.getAvatarUrl());
+            });
+            if (resp.getNickname() == null || resp.getNickname().trim().isEmpty()) {
+                resp.setNickname("用户" + member.getUserId());
+            }
 
             // 填充角色名
             String roleName = ProjectMemberRole.fromCode(member.getRoleType()).getDesc();

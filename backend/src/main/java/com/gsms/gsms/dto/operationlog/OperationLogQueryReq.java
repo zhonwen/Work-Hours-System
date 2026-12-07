@@ -12,7 +12,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 @Schema(description = "操作日志查询请求")
 public class OperationLogQueryReq extends BasePageQuery {
 
-    @Schema(description = "操作人用户名", example = "admin")
+    @Schema(description = "操作人账号名", example = "admin")
     private String username;
 
     @Schema(description = "操作模块", example = "USER")

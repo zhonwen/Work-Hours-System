@@ -446,8 +446,10 @@
   transition: width 0.3s;
 }
 
-/* ========== 状态标签（色盲友好 - 双重编码）========== */
-.status-tag {
+/* ========== 旧版看板状态标签（不覆盖全局 .status-tag）========== */
+.status-tag-todo,
+.status-tag-in-progress,
+.status-tag-done {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -457,9 +459,8 @@
   font-weight: 500;
 }
 
-/* ✅ 状态图标 - 使用 ::before 伪元素 */
 .status-tag-todo::before {
-  content: "○";  /* 空心圆 */
+  content: "○";
   font-size: 10px;
   font-weight: bold;
   display: inline-flex;
@@ -470,7 +471,7 @@
 }
 
 .status-tag-in-progress::before {
-  content: "◐";  /* 半圆 */
+  content: "◐";
   font-size: 10px;
   font-weight: bold;
   display: inline-flex;
@@ -481,7 +482,7 @@
 }
 
 .status-tag-done::before {
-  content: "✓";  /* 勾选 */
+  content: "✓";
   font-size: 11px;
   font-weight: bold;
   display: inline-flex;
@@ -493,19 +494,19 @@
 
 .status-tag-todo {
   background: #fef3c7;
-  color: #d48806;  /* ✅ 对比度 4.8:1 (WCAG AA) */
+  color: #d48806;
   border: 1px solid #fbbf24;
 }
 
 .status-tag-in-progress {
   background: #dbeafe;
-  color: #1890ff;  /* ✅ 对比度 4.5:1 (WCAG AA) */
+  color: #1890ff;
   border: 1px solid #60a5fa;
 }
 
 .status-tag-done {
   background: #d1fae5;
-  color: #059669;  /* ✅ 对比度 4.6:1 (WCAG AA) */
+  color: #059669;
   border: 1px solid #34d399;
 }
 

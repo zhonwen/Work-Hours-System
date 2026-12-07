@@ -13,8 +13,8 @@
         <el-result icon="success" title="注册成功" sub-title="注册成功，请联系管理员进行审核">
           <template #extra>
             <el-descriptions :column="1" border class="success-info">
-              <el-descriptions-item label="用户名">{{ registerData.username }}</el-descriptions-item>
-              <el-descriptions-item label="姓名">{{ registerData.nickname }}</el-descriptions-item>
+              <el-descriptions-item label="账号名">{{ registerData.username }}</el-descriptions-item>
+              <el-descriptions-item label="显示名">{{ registerData.nickname }}</el-descriptions-item>
               <el-descriptions-item label="邮箱">{{ registerData.email }}</el-descriptions-item>
             </el-descriptions>
             <div class="notice-box">
@@ -46,23 +46,23 @@
         label-width="80px"
         size="large"
       >
-        <el-form-item label="用户名" prop="username">
+        <el-form-item label="账号名" prop="username">
           <el-input
             v-model="registerForm.username"
             name="username"
             autocomplete="username"
-            placeholder="请输入用户名（3-20个字符）"
+            placeholder="请输入账号名（3-20个字符）"
             :prefix-icon="User"
             clearable
           />
         </el-form-item>
 
-        <el-form-item label="姓名" prop="nickname">
+        <el-form-item label="显示名" prop="nickname">
           <el-input
             v-model="registerForm.nickname"
             name="nickname"
-            autocomplete="name"
-            placeholder="请输入您的真实姓名"
+            autocomplete="nickname"
+            placeholder="请输入显示名"
             :prefix-icon="UserFilled"
             clearable
           />
@@ -207,13 +207,13 @@ const validateConfirmPassword = (rule: any, value: any, callback: any) => {
 // 表单验证规则
 const registerRules: FormRules = {
   username: [
-    { required: true, message: '请输入用户名', trigger: 'blur' },
-    { min: 3, max: 20, message: '用户名长度在 3 到 20 个字符', trigger: 'blur' },
-    { pattern: /^[a-zA-Z0-9_]+$/, message: '用户名只能包含字母、数字和下划线', trigger: 'blur' }
+    { required: true, message: '请输入账号名', trigger: 'blur' },
+    { min: 3, max: 20, message: '账号名长度在 3 到 20 个字符', trigger: 'blur' },
+    { pattern: /^[a-zA-Z0-9_]+$/, message: '账号名只能包含字母、数字和下划线', trigger: 'blur' }
   ],
   nickname: [
-    { required: true, message: '请输入姓名', trigger: 'blur' },
-    { min: 2, max: 20, message: '姓名长度在 2 到 20 个字符', trigger: 'blur' }
+    { required: true, message: '请输入显示名', trigger: 'blur' },
+    { min: 2, max: 20, message: '显示名长度在 2 到 20 个字符', trigger: 'blur' }
   ],
   email: [
     { required: true, message: '请输入邮箱', trigger: 'blur' },

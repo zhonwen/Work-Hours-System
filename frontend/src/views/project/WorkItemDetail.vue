@@ -236,14 +236,14 @@
           </div>
 
           <el-table :data="workHours" stripe v-loading="workHoursLoading">
-            <el-table-column prop="workDate" label="日期" width="110" />
+            <el-table-column prop="workDate" label="日期" width="128" min-width="128" class-name="col-date" label-class-name="col-date" />
             <el-table-column prop="hours" label="工时数" width="90">
               <template #default="{ row }">
                 <span class="hours-text">{{ row.hours }} 小时</span>
               </template>
             </el-table-column>
             <el-table-column prop="content" label="说明" min-width="200" show-overflow-tooltip />
-            <el-table-column prop="createTime" label="创建时间" width="160" />
+            <el-table-column prop="createTime" label="创建时间" width="176" min-width="176" class-name="col-datetime" label-class-name="col-datetime" />
             <el-table-column label="操作" width="150" fixed="right">
               <template #default="{ row }">
                 <el-button link type="primary" @click="handleEditWorkHour(row)">编辑</el-button>

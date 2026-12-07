@@ -148,8 +148,8 @@
       </template>
 
       <el-table v-if="viewMode === 'table'" :data="trendData" stripe border>
-        <el-table-column type="index" label="序号" width="64" />
-        <el-table-column prop="date" label="日期" min-width="140" />
+        <el-table-column type="index" label="序号" width="72" min-width="72" class-name="col-index" label-class-name="col-index" />
+        <el-table-column prop="date" label="日期" width="128" min-width="128" class-name="col-date" label-class-name="col-date" />
         <el-table-column label="工时" min-width="220">
           <template #default="{ row }">
             <el-progress

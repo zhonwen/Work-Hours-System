@@ -44,7 +44,7 @@ public class GanttTaskResp {
     @Schema(description = "父任务ID")
     private Long parent;
 
-    @Schema(description = "执行人姓名")
+    @Schema(description = "执行人显示名")
     private String owner;
 
     @Schema(description = "执行人ID")

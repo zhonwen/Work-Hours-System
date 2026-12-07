@@ -4,7 +4,7 @@
     <div class="page-header">
       <div class="header-left">
         <h2 class="page-title">首页看板</h2>
-        <div class="welcome-text">欢迎回来，{{ authStore.username }}</div>
+        <div class="welcome-text">欢迎回来，{{ authStore.displayName }}</div>
       </div>
       <div class="header-right">
         <el-button :icon="Refresh" :loading="loading" @click="handleRefresh">
@@ -138,7 +138,7 @@
             >
               <!-- 展开箭头独占首列，避免与序号重叠错位 -->
               <el-table-column width="44" class-name="expand-col" />
-              <el-table-column label="序号" width="64" class-name="index-col">
+              <el-table-column label="序号" width="72" min-width="72" class-name="index-col col-index" label-class-name="col-index">
                 <template #default="{ row }">
                   <span class="task-index" :class="{ 'is-subtask': row.isSubtask }">{{ row.indexLabel }}</span>
                 </template>
@@ -242,7 +242,7 @@
               :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
             >
               <el-table-column width="44" class-name="expand-col" />
-              <el-table-column label="序号" width="64" class-name="index-col">
+              <el-table-column label="序号" width="72" min-width="72" class-name="index-col col-index" label-class-name="col-index">
                 <template #default="{ row }">
                   <span class="task-index" :class="{ 'is-subtask': row.isSubtask }">{{ row.indexLabel }}</span>
                 </template>
@@ -329,7 +329,7 @@
           </template>
           <div v-if="dashboardData.projects?.length">
             <el-table :data="dashboardData.projects" stripe>
-              <el-table-column label="序号" type="index" width="64" fixed="left" />
+              <el-table-column label="序号" type="index" width="72" min-width="72" class-name="col-index" label-class-name="col-index" fixed="left" />
               <el-table-column prop="name" label="项目名称" min-width="200" fixed="left" show-overflow-tooltip />
               <el-table-column prop="code" label="项目编码" width="150" />
               <el-table-column label="状态" width="100">
