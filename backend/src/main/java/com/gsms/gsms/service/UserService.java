@@ -132,4 +132,14 @@ public interface UserService {
      * 上传当前用户头像
      */
     UserProfileResp uploadAvatar(Long userId, MultipartFile file);
+
+    /**
+     * 上传当前用户菜单栏背景
+     */
+    UserPreferenceResp uploadSidebarBackground(Long userId, MultipartFile file);
+
+    /**
+     * 清除菜单栏背景，恢复主题色
+     */
+    UserPreferenceResp clearSidebarBackground(Long userId);
 }

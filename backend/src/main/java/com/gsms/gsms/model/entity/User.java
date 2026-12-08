@@ -89,6 +89,13 @@ public class User {
     private String avatarUrl;
 
     /**
+     * 菜单栏背景：空为主题色，或 /uploads/sidebar-bg/...
+     */
+    @Schema(description = "菜单栏背景路径")
+    @TableField("sidebar_bg_url")
+    private String sidebarBgUrl;
+
+    /**
      * 个人资料部门（自由文本，非组织树）
      */
     @Schema(description = "个人资料部门（自由文本）")
@@ -221,6 +228,14 @@ public class User {
 
     public void setAvatarUrl(String avatarUrl) {
         this.avatarUrl = avatarUrl;
+    }
+
+    public String getSidebarBgUrl() {
+        return sidebarBgUrl;
+    }
+
+    public void setSidebarBgUrl(String sidebarBgUrl) {
+        this.sidebarBgUrl = sidebarBgUrl;
     }
 
     public String getDepartmentDisplay() {

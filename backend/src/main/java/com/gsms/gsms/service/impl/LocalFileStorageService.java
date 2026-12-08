@@ -42,50 +42,65 @@ public class LocalFileStorageService implements FileStorageService {
 
     @Override
     public String storeAvatar(Long userId, MultipartFile file) {
+        return storeImage(userId, file, "avatars", uploadProperties.getAvatarMaxBytes(),
+                UserErrorCode.AVATAR_FILE_EMPTY, UserErrorCode.AVATAR_TOO_LARGE,
+                UserErrorCode.AVATAR_TYPE_INVALID, UserErrorCode.AVATAR_UPLOAD_FAILED);
+    }
+
+    @Override
+    public String storeSidebarBackground(Long userId, MultipartFile file) {
+        return storeImage(userId, file, "sidebar-bg", uploadProperties.getCoverMaxBytes(),
+                UserErrorCode.COVER_FILE_EMPTY, UserErrorCode.COVER_TOO_LARGE,
+                UserErrorCode.COVER_TYPE_INVALID, UserErrorCode.COVER_UPLOAD_FAILED);
+    }
+
+    private String storeImage(Long userId, MultipartFile file, String folder, long maxBytes,
+                              UserErrorCode emptyCode, UserErrorCode tooLargeCode,
+                              UserErrorCode typeCode, UserErrorCode failCode) {
         if (userId == null) {
             throw new BusinessException(UserErrorCode.USER_NOT_FOUND);
         }
         if (file == null || file.isEmpty()) {
-            throw new BusinessException(UserErrorCode.AVATAR_FILE_EMPTY);
+            throw new BusinessException(emptyCode);
         }
-        if (file.getSize() > uploadProperties.getAvatarMaxBytes()) {
-            throw new BusinessException(UserErrorCode.AVATAR_TOO_LARGE);
+        if (file.getSize() > maxBytes) {
+            throw new BusinessException(tooLargeCode);
         }
 
         String original = file.getOriginalFilename();
         String ext = resolveExtension(original, file.getContentType());
         if (ext == null || !ALLOWED_EXT.contains(ext)) {
-            throw new BusinessException(UserErrorCode.AVATAR_TYPE_INVALID);
+            throw new BusinessException(typeCode);
         }
         String contentType = file.getContentType();
         if (StringUtils.hasText(contentType) && !ALLOWED_CONTENT.contains(contentType.toLowerCase(Locale.ROOT))) {
-            throw new BusinessException(UserErrorCode.AVATAR_TYPE_INVALID);
+            throw new BusinessException(typeCode);
         }
 
         String filename = UUID.randomUUID().toString().replace("-", "") + "." + ext;
-        Path dir = Paths.get(uploadProperties.getBaseDir(), "avatars", String.valueOf(userId))
+        Path dir = Paths.get(uploadProperties.getBaseDir(), folder, String.valueOf(userId))
                 .toAbsolutePath()
                 .normalize();
         try {
             Files.createDirectories(dir);
             Path target = dir.resolve(filename).normalize();
             if (!target.startsWith(dir)) {
-                throw new BusinessException(UserErrorCode.AVATAR_UPLOAD_FAILED);
+                throw new BusinessException(failCode);
             }
             Files.copy(file.getInputStream(), target, StandardCopyOption.REPLACE_EXISTING);
         } catch (BusinessException e) {
             throw e;
         } catch (IOException e) {
-            logger.error("保存头像失败: userId={}", userId, e);
-            throw new BusinessException(UserErrorCode.AVATAR_UPLOAD_FAILED);
+            logger.error("保存图片失败: userId={}, folder={}", userId, folder, e);
+            throw new BusinessException(failCode);
         }
 
         String prefix = uploadProperties.getPublicPathPrefix();
         if (prefix.endsWith("/")) {
             prefix = prefix.substring(0, prefix.length() - 1);
         }
-        String publicPath = prefix + "/avatars/" + userId + "/" + filename;
-        logger.info("头像已保存: userId={}, path={}", userId, publicPath);
+        String publicPath = prefix + "/" + folder + "/" + userId + "/" + filename;
+        logger.info("图片已保存: userId={}, path={}", userId, publicPath);
         return publicPath;
     }
 

@@ -360,7 +360,9 @@ public class UserServiceImpl implements UserService {
         if (themeId == null || themeId.trim().isEmpty()) {
             themeId = "默认白";
         }
-        return new UserPreferenceResp(themeId);
+        UserPreferenceResp resp = new UserPreferenceResp(themeId);
+        resp.setSidebarBgUrl(blankToNull(user.getSidebarBgUrl()));
+        return resp;
     }
 
     @Override
@@ -380,7 +382,17 @@ public class UserServiceImpl implements UserService {
         User updated = userMapper.selectById(userId);
         cacheService.putUser(updated);
         logger.info("更新用户主题偏好: userId={}, themeId={}", userId, themeId);
-        return new UserPreferenceResp(themeId);
+        return toPreferenceResp(userMapper.selectById(userId));
+    }
+
+    private UserPreferenceResp toPreferenceResp(User user) {
+        String themeId = user.getThemeId();
+        if (themeId == null || themeId.trim().isEmpty()) {
+            themeId = "默认白";
+        }
+        UserPreferenceResp resp = new UserPreferenceResp(themeId);
+        resp.setSidebarBgUrl(blankToNull(user.getSidebarBgUrl()));
+        return resp;
     }
 
     @Override
@@ -447,6 +459,38 @@ public class UserServiceImpl implements UserService {
         cacheService.putUser(updated);
         logger.info("上传头像成功: userId={}, avatarUrl={}", userId, publicPath);
         return toProfileResp(updated);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public UserPreferenceResp uploadSidebarBackground(Long userId, MultipartFile file) {
+        User user = getUserById(userId);
+        String publicPath = fileStorageService.storeSidebarBackground(userId, file);
+        user.setSidebarBgUrl(publicPath);
+        user.setUpdateUserId(userId);
+        int result = userMapper.update(user);
+        if (result <= 0) {
+            throw new BusinessException(UserErrorCode.USER_UPDATE_FAILED);
+        }
+        User updated = userMapper.selectById(userId);
+        cacheService.putUser(updated);
+        logger.info("上传菜单背景成功: userId={}, sidebarBgUrl={}", userId, publicPath);
+        return toPreferenceResp(updated);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public UserPreferenceResp clearSidebarBackground(Long userId) {
+        User user = getUserById(userId);
+        user.setSidebarBgUrl("");
+        user.setUpdateUserId(userId);
+        int result = userMapper.update(user);
+        if (result <= 0) {
+            throw new BusinessException(UserErrorCode.USER_UPDATE_FAILED);
+        }
+        User updated = userMapper.selectById(userId);
+        cacheService.putUser(updated);
+        return toPreferenceResp(updated);
     }
 
     private UserProfileResp toProfileResp(User user) {

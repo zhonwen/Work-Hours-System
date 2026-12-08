@@ -26,12 +26,16 @@ public enum UserErrorCode implements ErrorCode {
     AVATAR_TOO_LARGE(2013, "头像大小不能超过1MB"),
     AVATAR_TYPE_INVALID(2014, "头像仅支持 JPG、PNG、WEBP 格式"),
     AVATAR_PRESET_INVALID(2015, "无效的预设头像"),
+    COVER_FILE_EMPTY(2016, "请选择背景图片"),
+    COVER_TOO_LARGE(2017, "背景图片不能超过2MB"),
+    COVER_TYPE_INVALID(2018, "背景图片仅支持 JPG、PNG、WEBP 格式"),
     
     // ========== 操作失败（建议HTTP 500） ==========
     USER_CREATE_FAILED(2901, "用户创建失败"),
     USER_UPDATE_FAILED(2902, "用户更新失败"),
     USER_DELETE_FAILED(2903, "用户删除失败"),
-    AVATAR_UPLOAD_FAILED(2904, "头像上传失败");
+    AVATAR_UPLOAD_FAILED(2904, "头像上传失败"),
+    COVER_UPLOAD_FAILED(2905, "背景图片上传失败");
     
     private final int code;
     private final String message;

@@ -6,9 +6,15 @@ import {
   THEME_ID_ALIASES,
   type ThemeConfig
 } from '@/config/theme'
-import { getUserPreference, updateUserPreference } from '@/api/user'
+import {
+  clearSidebarBackground,
+  getUserPreference,
+  updateUserPreference,
+  uploadSidebarBackground
+} from '@/api/user'
 
 const THEME_KEY = 'teamMaster_theme'
+const SIDEBAR_BG_KEY = 'teamMaster_sidebar_bg'
 
 const resolveThemeId = (raw: string | null | undefined): string => {
   if (!raw) return '默认白'
@@ -28,6 +34,19 @@ export const useThemeStore = defineStore('theme', () => {
   const currentTheme = ref<ThemeConfig>(themes[currentThemeId.value])
   const availableThemes = computed(() => themeList)
   const preferenceLoaded = ref(false)
+  const sidebarBgUrl = ref<string>(localStorage.getItem(SIDEBAR_BG_KEY) || '')
+
+  const applySidebarBg = (url: string | null | undefined) => {
+    const next = url || ''
+    sidebarBgUrl.value = next
+    if (next) {
+      localStorage.setItem(SIDEBAR_BG_KEY, next)
+      document.documentElement.style.setProperty('--sidebar-bg-image', `url("${next}")`)
+    } else {
+      localStorage.removeItem(SIDEBAR_BG_KEY)
+      document.documentElement.style.removeProperty('--sidebar-bg-image')
+    }
+  }
 
   const applyTheme = (theme: ThemeConfig) => {
     const root = document.documentElement
@@ -87,17 +106,32 @@ export const useThemeStore = defineStore('theme', () => {
       const pref = await getUserPreference()
       const themeId = resolveThemeId(pref?.themeId)
       applyLocal(themeId)
+      applySidebarBg(pref?.sidebarBgUrl)
       preferenceLoaded.value = true
       return themeId
     } catch (e) {
       console.warn('加载用户主题偏好失败，使用本地缓存', e)
       applyTheme(currentTheme.value)
+      applySidebarBg(sidebarBgUrl.value)
       return currentThemeId.value
     }
   }
 
   const restoreTheme = () => {
     applyTheme(currentTheme.value)
+    applySidebarBg(sidebarBgUrl.value)
+  }
+
+  const uploadMenuBackground = async (file: File) => {
+    const pref = await uploadSidebarBackground(file)
+    applySidebarBg(pref?.sidebarBgUrl)
+    return pref
+  }
+
+  const clearMenuBackground = async () => {
+    const pref = await clearSidebarBackground()
+    applySidebarBg(pref?.sidebarBgUrl)
+    return pref
   }
 
   /** 退出登录时重置为默认主题并清本地缓存 */
@@ -106,12 +140,16 @@ export const useThemeStore = defineStore('theme', () => {
     currentThemeId.value = '默认白'
     currentTheme.value = themes['默认白']
     applyTheme(themes['默认白'])
+    applySidebarBg('')
     localStorage.removeItem(THEME_KEY)
   }
+
+  applySidebarBg(sidebarBgUrl.value)
 
   return {
     currentThemeId,
     currentTheme,
+    sidebarBgUrl,
     themes,
     availableThemes,
     preferenceLoaded,
@@ -119,6 +157,8 @@ export const useThemeStore = defineStore('theme', () => {
     setThemeAndPersist,
     loadPreferenceFromServer,
     restoreTheme,
+    uploadMenuBackground,
+    clearMenuBackground,
     clearPreference,
     applyTheme
   }

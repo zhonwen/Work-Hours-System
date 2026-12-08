@@ -11,4 +11,9 @@ public interface FileStorageService {
      * 保存用户头像，返回对外访问路径（如 /uploads/avatars/1/xxx.webp）
      */
     String storeAvatar(Long userId, MultipartFile file);
+
+    /**
+     * 保存菜单栏背景，返回对外访问路径（如 /uploads/sidebar-bg/1/xxx.webp）
+     */
+    String storeSidebarBackground(Long userId, MultipartFile file);
 }

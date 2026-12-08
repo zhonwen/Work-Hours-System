@@ -107,6 +107,27 @@ public class UserController {
     }
 
     /**
+     * 上传当前用户菜单栏背景
+     */
+    @PostMapping("/preference/sidebar-background")
+    @Operation(summary = "上传菜单栏背景图")
+    public Result<UserPreferenceResp> uploadSidebarBackground(@RequestParam("file") MultipartFile file) {
+        Long userId = UserContext.getCurrentUserId();
+        logger.info("上传菜单背景: userId={}, size={}", userId, file == null ? 0 : file.getSize());
+        return Result.success(userService.uploadSidebarBackground(userId, file));
+    }
+
+    /**
+     * 清除菜单栏背景
+     */
+    @DeleteMapping("/preference/sidebar-background")
+    @Operation(summary = "清除菜单栏背景图")
+    public Result<UserPreferenceResp> clearSidebarBackground() {
+        Long userId = UserContext.getCurrentUserId();
+        return Result.success(userService.clearSidebarBackground(userId));
+    }
+
+    /**
      * 根据ID查询用户
      */
     @GetMapping("/{id:\\d+}")

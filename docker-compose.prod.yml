@@ -66,6 +66,9 @@ services:
       # 2G 云主机限制堆内存；headless 保证验证码 AWT 不依赖显示器
       JAVA_TOOL_OPTIONS: ${JAVA_TOOL_OPTIONS:--Xms256m -Xmx512m -Djava.awt.headless=true}
       TZ: Asia/Shanghai
+      UPLOAD_DIR: /app/data/uploads
+    volumes:
+      - upload-data:/app/data/uploads
     # 仅本机联调需要时再映射；对外只走 frontend:80
     # ports:
     #   - "8080:8080"
@@ -105,6 +108,8 @@ services:
 
 volumes:
   mysql-data:
+    driver: local
+  upload-data:
     driver: local
 
 networks:

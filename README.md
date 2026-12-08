@@ -249,6 +249,8 @@
 
 ### 项目结构
 
+当前代码目录见 [docs/前后端结构说明.md](docs/前后端结构说明.md)。下面是仓库顶层示意，后端领域目录以 `model/` 为准。
+
 ```
 gsms/
 ├── backend/               # 后端服务（Spring Boot）
@@ -505,6 +507,17 @@ docker-compose down
    - 前端请求 `/api/*` → Vite 转发到 `http://localhost:8080/api/*`
 
 **开发流程**：
+
+**测试账号：**
+- `admin` / `Admin123` - 管理员
+**API 文档：** http://localhost:8080/swagger-ui.html
+
+腾讯云部署地址： http://111.229.66.120
+cd ~/Work-Hours-System
+git pull
+docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
+
+
 
 ```bash
 # 终端1: 启动后端

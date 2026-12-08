@@ -118,6 +118,7 @@ export const resetPassword = (data: {
 /** 用户偏好 */
 export interface UserPreference {
   themeId: string
+  sidebarBgUrl?: string | null
 }
 
 export const getUserPreference = () => {
@@ -158,4 +159,14 @@ export const uploadUserAvatar = (file: File) => {
   formData.append('file', file)
   // 不手动设 Content-Type，由浏览器带 multipart boundary
   return request.post<UserProfile>('/users/profile/avatar', formData)
+}
+
+export const uploadSidebarBackground = (file: File) => {
+  const formData = new FormData()
+  formData.append('file', file)
+  return request.post<UserPreference>('/users/preference/sidebar-background', formData)
+}
+
+export const clearSidebarBackground = () => {
+  return request.delete<UserPreference>('/users/preference/sidebar-background')
 }

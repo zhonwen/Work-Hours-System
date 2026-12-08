@@ -1170,6 +1170,5 @@ if (status) {
 
 **详细的架构和设计决策：**
 
-- **前端架构文档**：`docs/development/frontend-architecture.md`
+- **前后端结构**：`docs/前后端结构说明.md`
 - **前后端联调**：`docs/development/frontend-backend-setup.md`
-- **模块联动分析**：`docs/frontend-module-linkage-analysis.md`

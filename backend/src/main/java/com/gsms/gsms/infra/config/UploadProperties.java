@@ -14,6 +14,9 @@ public class UploadProperties {
     /** 头像最大字节数，默认 1MB */
     private long avatarMaxBytes = 1048576L;
 
+    /** 封面最大字节数，默认 2MB */
+    private long coverMaxBytes = 2097152L;
+
     /** 对外访问前缀（不含域名） */
     private String publicPathPrefix = "/uploads";
 
@@ -31,6 +34,14 @@ public class UploadProperties {
 
     public void setAvatarMaxBytes(long avatarMaxBytes) {
         this.avatarMaxBytes = avatarMaxBytes;
+    }
+
+    public long getCoverMaxBytes() {
+        return coverMaxBytes;
+    }
+
+    public void setCoverMaxBytes(long coverMaxBytes) {
+        this.coverMaxBytes = coverMaxBytes;
     }
 
     public String getPublicPathPrefix() {

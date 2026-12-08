@@ -5,6 +5,7 @@
       <el-aside
         :width="isCollapse ? '64px' : '200px'"
         class="sidebar"
+        :class="{ 'has-menu-bg': !!themeStore.sidebarBgUrl }"
         :data-theme-type="themeStore.currentTheme.sidebarType"
       >
         <div class="logo-container">
@@ -665,6 +666,68 @@ onMounted(async () => {
 
 .sidebar[data-theme-type="light"] :deep(.el-menu-item.is-active) .menu-icon {
   color: var(--primary, #3370fe);
+}
+
+/* 自定义菜单背景：图片铺满，半透明遮罩保证文字单行可读 */
+.sidebar.has-menu-bg {
+  background-color: #1e293b;
+  background-image:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.55) 0%, rgba(15, 23, 42, 0.68) 100%),
+    var(--sidebar-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-right: none;
+}
+
+.sidebar.has-menu-bg .logo-container,
+.sidebar.has-menu-bg .logo-text {
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.sidebar.has-menu-bg :deep(.el-menu),
+.sidebar.has-menu-bg :deep(.el-menu-item),
+.sidebar.has-menu-bg :deep(.el-sub-menu__title) {
+  background-color: transparent !important;
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+.sidebar.has-menu-bg :deep(.el-menu-item span),
+.sidebar.has-menu-bg :deep(.el-sub-menu__title span) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar.has-menu-bg :deep(.el-menu-item:hover),
+.sidebar.has-menu-bg :deep(.el-sub-menu__title:hover) {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  color: #fff !important;
+}
+
+.sidebar.has-menu-bg :deep(.el-menu-item.is-active) {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  color: #fff !important;
+  box-shadow: none;
+}
+
+/* 展开的子菜单不再铺深色块，背景图连续透出 */
+.sidebar.has-menu-bg :deep(.el-menu--inline),
+.sidebar.has-menu-bg :deep(.el-menu--inline .el-menu-item) {
+  background-color: transparent !important;
+}
+
+.sidebar.has-menu-bg :deep(.el-sub-menu.is-opened > .el-sub-menu__title) {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.sidebar.has-menu-bg .menu-icon,
+.sidebar.has-menu-bg :deep(.el-menu-item.is-active) .menu-icon,
+.sidebar.has-menu-bg :deep(.el-menu-item:hover) .menu-icon,
+.sidebar.has-menu-bg :deep(.el-sub-menu__title:hover) .menu-icon {
+  color: #fff;
 }
 
 /* 菜单加载状态 */

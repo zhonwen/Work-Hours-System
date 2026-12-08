@@ -16,6 +16,7 @@
         <result column="password_reset_required" property="passwordResetRequired"/>
         <result column="theme_id" property="themeId"/>
         <result column="avatar_url" property="avatarUrl"/>
+        <result column="sidebar_bg_url" property="sidebarBgUrl"/>
         <result column="department_display" property="departmentDisplay"/>
         <result column="update_time" property="updateTime"/>
         <result column="is_deleted" property="isDeleted"/>
@@ -23,7 +24,7 @@
 
     <!-- 查询所有字段 -->
     <sql id="selectAllFields">
-        id, username, password, nickname, email, phone, department_id, status, password_reset_required, theme_id, avatar_url, department_display, create_time, update_time, is_deleted
+        id, username, password, nickname, email, phone, department_id, status, password_reset_required, theme_id, avatar_url, sidebar_bg_url, department_display, create_time, update_time, is_deleted
     </sql>
 
     <!-- 根据ID查询用户 -->
@@ -89,6 +90,7 @@
             <if test="passwordResetRequired != null">password_reset_required = #{passwordResetRequired},</if>
             <if test="themeId != null and themeId != ''">theme_id = #{themeId},</if>
             <if test="avatarUrl != null">avatar_url = #{avatarUrl},</if>
+            <if test="sidebarBgUrl != null">sidebar_bg_url = #{sidebarBgUrl},</if>
             <if test="departmentDisplay != null">department_display = #{departmentDisplay},</if>
             <if test="updateUserId != null">update_user_id = #{updateUserId},</if>
             update_time = CURRENT_TIMESTAMP

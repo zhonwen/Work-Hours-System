@@ -120,4 +120,5 @@ gsms:
   upload:
     base-dir: ${UPLOAD_DIR:./data/uploads}
     avatar-max-bytes: 1048576
+    cover-max-bytes: 2097152
     public-path-prefix: /uploads
